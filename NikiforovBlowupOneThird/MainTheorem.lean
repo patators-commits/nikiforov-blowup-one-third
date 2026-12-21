@@ -9,20 +9,20 @@ public import NikiforovBlowupOneThird.Regularization
 @[expose] public section
 
 /-!
-# Breaking the `γ^{1/2}` Blowup Barrier: `c_H(γ) = γ^{1/3 + o(1)}` for Triangles and 3-Vertex Graphs
+# Breaking the `γ^{1/2}` Blowup Lower-Bound Barrier: Explicit `γ^{1/3 + o(1)}` Lower Bounds for Triangles and 3-Vertex Graphs
 
 Main theorem assembly connecting:
 1. `cK3Bound_pos_and_beats_fwz_half`: strict positivity of `cK3Bound a = a^{1/3} / (72 √2 log(16 / a))`
    on `(0, 1]` and unconditional domination over `C * a^{1/2}` as `a → 0⁺`.
 2. `fwz_hard_profile_quarter_exponent`: exact specialization of `codegree_core_blowup_of_tau`
-   to the asymmetric Fox–Wigderson–Zhou bottleneck profile (`p₀ = a / 4`, `τ = √a / 4`),
-   achieving blowup exponent `a^{1/4}` (`a^{1/4} / (72 √2 log(16 / a))`).
-3. `nikiforov_triangle_blowup_one_third_labeled`: non-vacuity on `⊤` and existence of
-   `K_{t, t, t}` with `t ≥ (cK3Bound a - ε) log N` for every `N`-vertex graph with
+   to a codegree-cleaned tripartite edge base (`p₀ = a / 4`, `τ = √a / 4`),
+   achieving eventual `K_{t, t, t}` extraction with coefficient `a^{1/4} / (72 √2 log(16 / a))`.
+3. `nikiforov_triangle_blowup_one_third_labeled`: complete-graph non-vacuity on `⊤` and existence
+   of `K_{t, t, t}` with `t ≥ (cK3Bound a - ε) log N` for every `N`-vertex graph with
    at least `a N^3` labeled triangles (`a ∈ (0, 1)`).
 4. `nikiforov_triangle_blowup_one_third_cliqueFinset`: exact `6 : 1` bijection
    `6 * (G.cliqueFinset 3).card = (labeledTriangles G).card` yielding the unlabeled
-   `K_3` theorem for every `γ ∈ (0, 1/6)` with constant `cK3Bound (6 * γ)`.
+   `K_3` lower bound for every `γ ∈ (0, 1/6)` with coefficient `cK3Bound (6 * γ)`.
 5. `nikiforov_three_vertex_blowup_one_third`: 3-partite non-edge completion and color-rigidity
    reduction proving `HasGraphBlowup H G t` with `t ≥ (cK3Bound γ - ε) log N` for **every**
    3-vertex simple graph `H : SimpleGraph (Fin 3)` and every `γ ∈ (0, 1)`.
@@ -343,13 +343,13 @@ lemma exists_core_threshold {p₀ τ₀ : ℝ}
     linarith
   exact ⟨hR_cond, hused_cond, hkst_cond⟩
 
-/-- **Fox–Wigderson–Zhou Hard-Profile `a^{1/4}` Theorem**:
-for any `a ∈ (0, 1]`, on any tripartite configuration `(A₀, B₀, C)` (`|A₀|, |B₀|, |C| ≥ n`)
-whose cleaned base `E ⊆ A₀ × B₀` has edge density `≥ a / 4` and minimum codegree
-`≥ (√a / 4) |C|` (matching the `(1/2, √a, √a)` asymmetric bottleneck profile of
-`arXiv:2605.23301`, Sections 4.1–5), `coreBlowupCoeff (a / 4) (√a / 4)` equals
-`a^{1/4} / (72 √2 log(16 / a))`, and for all sufficiently large `n`, every such graph `G`
-contains an equipartite triangle blowup `K_{t, t, t}` of part size
+/-- **Codegree-Cleaned Hard-Base `a^{1/4 + o(1)}` Lower-Bound Theorem**:
+for any `a ∈ (0, 1]`, on any disjoint tripartite configuration `(A₀, B₀, C)` (`|A₀|, |B₀|, |C| ≥ n`)
+carrying a cleaned base `E ⊆ A₀ × B₀` of actual `G`-edges of density `≥ a / 4` and minimum
+common-neighbor count `≥ (√a / 4) |C|` in `C` per edge (as supplied after codegree pruning of a
+cut-regular or random `(1/2, √a, √a)` tripartite graph of triangle density `≥ a / 2`),
+`coreBlowupCoeff (a / 4) (√a / 4)` equals `a^{1/4} / (72 √2 log(16 / a))`, and for all
+sufficiently large `n`, `G` contains an equipartite triangle blowup `K_{t, t, t}` of part size
 `t = ⌊(a^{1/4} / (72 √2 log(16 / a))) * log n⌋`. -/
 theorem fwz_hard_profile_quarter_exponent_proof (a : ℝ) (ha0 : 0 < a) (ha1 : a ≤ 1) :
     let c_quarter := a ^ ((1 : ℝ) / 4) / (72 * Real.sqrt 2 * Real.log (16 / a))

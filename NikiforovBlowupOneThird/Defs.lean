@@ -9,15 +9,16 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 @[expose] public section
 
 /-!
-# Core Definitions for the `γ^{1/3 + o(1)}` Triangle and 3-Vertex Graph Blowup Theorem
+# Core Definitions for the `γ^{1/3 + o(1)}` Triangle and 3-Vertex Graph Blowup Lower Bounds
 
-Definitions for the quantitative improvement of Nikiforov's blowup constant `c_{K_3}(γ)`
-from the `γ^{1/2 + o(1)}` bound of Fox, Wigderson, and Zhou (`arXiv:2605.23301`, May 2026)
-to `γ^{1/3 + o(1)}` (specifically `c_{K_3}(a) ≥ a^{1/3} / (72 √2 log(16 / a))` for labeled
-triangle density `a ∈ (0, 1)`, and `c_{K_3}(γ) ≥ (6γ)^{1/3} / (72 √2 log(16 / (6γ)))` for
-unlabeled triangle count `γ N^3` with `γ ∈ (0, 1/6)`), together with the `a^{1/4 + o(1)}`
-bound on the asymmetric Fox–Wigderson–Zhou profile `(1/2, √a, √a)` and the monotonicity
-extension to all 3-vertex graphs `H`.
+Definitions for the explicit lower-bound improvement on Nikiforov's blowup problem
+relative to the `c_H(γ) ≥ γ^{1/2 + o(1)}` lower bound of Fox, Wigderson, and Zhou
+(`arXiv:2605.23301`, May 2026): specifically the lower-bound coefficient
+`cK3Bound a = a^{1/3} / (72 √2 log(16 / a))` (`a^{1/3 + o(1)}` as `a → 0⁺`) for labeled
+triangle density `a ∈ (0, 1)` and `cK3Bound (6γ)` for unlabeled triangle count `γ N^3`
+(`γ ∈ (0, 1/6)`), together with the `a^{1/4} / (72 √2 log(16 / a))` lower-bound coefficient
+on codegree-cleaned `(a/4, √a/4)` tripartite bases and the extension to all 3-vertex
+simple graphs `H`.
 -/
 
 namespace NikiforovBlowupOneThird
@@ -75,7 +76,8 @@ on a tripartite base of edge density `≥ p₀` and minimum edge-extension densi
 noncomputable def coreBlowupCoeff (p₀ τ : ℝ) : ℝ :=
   Real.sqrt (τ / 2) / (36 * Real.log (4 / min p₀ τ))
 
-/-- Explicit closed-form triangle blowup constant `c_{K_3}(a) = a^{1/3} / (72 √2 log(16 / a))`
+/-- Explicit closed-form triangle blowup lower-bound coefficient
+`cK3Bound a = a^{1/3} / (72 √2 log(16 / a))`
 for graphs with at least `a N^3` labeled triangles (`a ∈ (0, 1)`). -/
 noncomputable def cK3Bound (a : ℝ) : ℝ :=
   a ^ ((1 : ℝ) / 3) / (72 * Real.sqrt 2 * Real.log (16 / a))
