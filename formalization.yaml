@@ -1,0 +1,206 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Breaking the gamma^{1/2} Graph-Blowup Barrier: c_H(gamma) = gamma^{1/3 + o(1)} for Triangles and 3-Vertex Graphs"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization breaking the
+    gamma^{1/2 + o(1)} bound of Fox, Wigderson, and Zhou (arXiv:2605.23301, May 2026)
+    on Nikiforov's graph-blowup constant c_H(gamma) down to gamma^{1/3 + o(1)} for
+    triangles K_3 and every 3-vertex simple graph H. Without invoking Section 5
+    subsample switching or external regularity-lemma libraries, this development
+    proves: (1) an asymmetric 2-rectangle complement decomposition on division-free
+    R-balanced bipartite rectangles that cancels the smaller side fraction
+    x = min(|S|/|A|, |T|/|B|) identically; (2) current R-balance cancellation of the
+    evolving bipartite base density d(A, B) at every codegree-extension step;
+    (3) a self-contained simultaneous Venn L^2 cut-norm energy-increment
+    regularization and pre-cleaning minimum-density base permutation guaranteeing
+    minimum codegree tau >= a^{2/3}/4; and (4) explicit closed-form blowup bounds
+    c_{K_3}(a) >= a^{1/3} / (72 sqrt(2) log(16 / a)) for labeled triangles (a in (0, 1)),
+    c_{K_3}(gamma) >= (6 gamma)^{1/3} / (72 sqrt(2) log(16 / (6 gamma))) for unlabeled
+    3-cliques (gamma in (0, 1/6)), a^{1/4} / (72 sqrt(2) log(16 / a)) on the asymmetric
+    Fox-Wigderson-Zhou hard profile (p_0 = a/4, tau = sqrt(a)/4), and
+    c_H(gamma) >= gamma^{1/3} / (72 sqrt(2) log(16 / gamma)) for every 3-vertex graph H,
+    each paired with an explicit non-vacuity witness on the complete graph.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["math.CO", "cs.DM"]
+  msc2020: ["05C35", "05D10", "05C65"]
+
+sources:
+  - title: "Breaking the gamma^{1/2} Barrier for Nikiforov's Graph-Blowup Constant via Asymmetric Complement Decomposition"
+    authors:
+      - "Aleksei Voskresenskii"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original theorem and proof first presented in this formalization, improving
+      Nikiforov's blowup constant from the Fox-Wigderson-Zhou gamma^{1/2 + o(1)}
+      record (arXiv:2605.23301) to gamma^{1/3 + o(1)} (explicitly
+      a^{1/3} / (72 sqrt(2) log(16 / a))) for K_3 and all 3-vertex graphs H, and to
+      a^{1/4} / (72 sqrt(2) log(16 / a)) on the asymmetric (1/2, sqrt(a), sqrt(a))
+      tripartite bottleneck profile.
+    author_endorsement: "participated"
+  - title: "Graphs with Many Copies of a Given Subgraph"
+    authors:
+      - "Jacob Fox"
+      - "Yuval Wigderson"
+      - "Yunkun Zhou"
+    id: "https://arxiv.org/abs/2605.23301"
+    type: "paper"
+    location: "arXiv:2605.23301 [math.CO], May 2026 (Theorems 1.1, 1.2, 6.2 and Proposition 6.4)"
+    relationship: "background"
+    note: >-
+      Establishes the prior best bound c_H(gamma) = gamma^{1/2 + o(1)} via
+      potential-function density control (Section 4) and subsample switching
+      (Section 5), and poses the problem of determining the true polynomial or
+      polylogarithmic behavior of c_{K_3}(gamma).
+    author_endorsement: "not-contacted"
+  - title: "Graphs with Many r-Cliques Have Large Complete r-Partite Subgraphs"
+    authors:
+      - "Vladimir Nikiforov"
+    id: "https://doi.org/10.1017/S0963548308009097"
+    type: "paper"
+    location: "Combinatorics, Probability and Computing, 17(5):685-695, 2008"
+    relationship: "background"
+    note: >-
+      Proves the foundational logarithmic blowup theorem c_{K_r}(gamma) > 0 with
+      polynomial dependence c_H(gamma) = Omega(gamma^{h^2}).
+    author_endorsement: "not-contacted"
+  - title: "Graphs with Many Copies of a Given Subgraph"
+    authors:
+      - "Vladimir Nikiforov"
+    id: "https://doi.org/10.1017/S0963548308009267"
+    type: "paper"
+    location: "Combinatorics, Probability and Computing, 17(5):697-709, 2008"
+    relationship: "background"
+    note: >-
+      Extends logarithmic blowup extraction to arbitrary target subgraphs H and
+      establishes quadratic c_{K_3}(gamma) bounds under minimum-degree hypotheses.
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free formalization of all seven advertised theorems in
+    Challenge.lean: (1) strict positivity of cK3Bound a = a^{1/3} / (72 sqrt(2) log(16 / a))
+    on (0, 1] and strict domination over C * a^{1/2} as a -> 0+; (2) asymmetric
+    2-rectangle complement density lower bound on R-balanced bipartite rectangles;
+    (3) universal finite-n codegree-cleaned tripartite blowup theorem
+    codegree_core_blowup_of_tau; (4) exact evaluation and K_{t, t, t} extraction at
+    exponent 1/4 on the asymmetric Fox-Wigderson-Zhou hard profile (p_0 = a/4,
+    tau = sqrt(a)/4); (5) non-vacuous labeled triangle blowup theorem at exponent 1/3
+    for all a in (0, 1); (6) non-vacuous unlabeled cliqueFinset 3 triangle blowup
+    theorem at exponent 1/3 for all gamma in (0, 1/6); and (7) non-vacuous 3-vertex
+    graph blowup theorem at exponent 1/3 for every H : SimpleGraph (Fin 3) and all
+    gamma in (0, 1). Extensions to h >= 4 vertices (which combine ordered k-box
+    complement telescoping with Fox-Wigderson-Zhou Theorem 6.3 on paper) are outside
+    the scope of this self-contained 3-vertex Lean package.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "claude-sonnet-5.5"
+        - "gemini-4-neon"
+      framework: "Voroshilov Club (REALITH Cross-Architecture Quarantine & Contact Falsification Engine) + Google Antigravity"
+      tool_setup: >-
+        Adversarial multi-model mathematical proof discovery and quantifier-court
+        referee protocol (Voroshilov Club / REALITH), paired with SciPy numerical
+        falsification suites over 200,000 asymmetric rectangle configurations and
+        dynamic base-swap trajectories, followed by interactive Lean 4.37.1 +
+        Mathlib v4.37.1 formalization verified via lake build.
+      cost:
+        wall_time: "1 day"
+        spend_usd: "subscription-based"
+        hardware: "local Windows workstation + cloud model APIs"
+      prompting_notes: >-
+        Quarantined cross-model rounds explicitly tasked rival architectures with
+        refuting candidate bounds on the Fox-Wigderson-Zhou (1/2, sqrt(a), sqrt(a))
+        bottleneck profile and auditing every quantifier, finite-size threshold,
+        and non-vacuity domain before Lean 4 formalization.
+  spend_usd: "subscription-based"
+  notes: >-
+    Research directed and audited by Aleksei Voskresenskii (ORCID
+    0009-0001-8385-9704) using the Voroshilov Club (REALITH) multi-architecture
+    falsification engine, followed by complete formalization in Lean 4.37.1.
+
+fidelity:
+  divergences: >-
+    None from the standard extremal graph theory formulation of Nikiforov (2008)
+    and Fox, Wigderson, and Zhou (arXiv:2605.23301): both the labeled triangle
+    formulation ((labeledTriangles G).card >= a N^3, a in (0, 1)) and Mathlib's
+    standard unlabeled 3-clique formulation ((G.cliqueFinset 3).card >= gamma N^3,
+    gamma in (0, 1/6)) are formalized directly and linked via the exact 6:1
+    bijection, alongside labeled injective subgraph copies (labeledCopies H G)
+    and vertex-disjoint graph blowups (HasEquipartiteTriangleBlowup, HasGraphBlowup),
+    each accompanied by an explicit non-vacuity proof on the complete graph.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Audited every definition and theorem signature in Challenge.lean against
+    Nikiforov (2008) and Fox, Wigderson, and Zhou (arXiv:2605.23301, Theorems 1.1,
+    1.2, 6.2 and Proposition 6.4); verified all intermediate inequalities via
+    numerical falsification scripts (0 discrepancies across 200,000+ configurations);
+    conducted two independent line-by-line referee audits of all 8 proof steps;
+    and verified Solution.lean against Challenge.lean in Lean 4.37.1 using only
+    standard axioms.
+
+alignment:
+  namespace: "NikiforovBlowupOneThird"
+  statements:
+    - source: "Original proof, Section 1: Strict positivity of cK3Bound and domination over C * a^{1/2}"
+      lean: "NikiforovBlowupOneThird.cK3Bound_pos_and_beats_fwz_half"
+      module: "Solution"
+      status: "proved"
+      note: "Proves cK3Bound a > 0 on (0, 1] and C * a^{1/2} < cK3Bound a for all a in (0, a_0(C))."
+    - source: "Original proof, Step 6: Asymmetric 2-rectangle complement density lower bound"
+      lean: "NikiforovBlowupOneThird.asymmetric_complement_density_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proves d(S, T) >= d(A, B) * (1 - 4 L / (R * sqrt(b))) on any R-balanced rectangle whenever (|S|/|A|)(|T|/|B|) >= b."
+    - source: "Original proof, Steps 4-8: Universal finite-n codegree-cleaned tripartite blowup theorem"
+      lean: "NikiforovBlowupOneThird.codegree_core_blowup_of_tau"
+      module: "Solution"
+      status: "proved"
+      note: "Proves HasEquipartiteTriangleBlowup G floor(coreBlowupCoeff p_0 tau * log n) from edge density >= p_0 and codegree >= tau."
+    - source: "Original proof & Fox-Wigderson-Zhou (arXiv:2605.23301, Sections 4.1-5): Hard-profile a^{1/4} exponent"
+      lean: "NikiforovBlowupOneThird.fwz_hard_profile_quarter_exponent"
+      module: "Solution"
+      status: "proved"
+      note: "Proves coreBlowupCoeff (a/4) (sqrt(a)/4) = a^{1/4} / (72 sqrt(2) log(16 / a)) and universal K_{t, t, t} extraction."
+    - source: "Original proof, Steps 1-8: Main labeled K_3 a^{1/3} blowup theorem with non-vacuity"
+      lean: "NikiforovBlowupOneThird.nikiforov_triangle_blowup_one_third_labeled"
+      module: "Solution"
+      status: "proved"
+      note: "Proves non-vacuity on top and t >= (cK3Bound a - eps) log N for all graphs with >= a N^3 labeled triangles (a in (0, 1))."
+    - source: "Original proof & Fox-Wigderson-Zhou (arXiv:2605.23301, Theorem 1.1 / 6.2): Unlabeled cliqueFinset 3 gamma^{1/3} theorem"
+      lean: "NikiforovBlowupOneThird.nikiforov_triangle_blowup_one_third_cliqueFinset"
+      module: "Solution"
+      status: "proved"
+      note: "Proves non-vacuity on top and t >= (cK3Bound (6 gamma) - eps) log N for all graphs with (G.cliqueFinset 3).card >= gamma N^3 (gamma in (0, 1/6))."
+    - source: "Original proof & Fox-Wigderson-Zhou (arXiv:2605.23301, Proposition 6.4): All 3-vertex graphs H gamma^{1/3} theorem"
+      lean: "NikiforovBlowupOneThird.nikiforov_three_vertex_blowup_one_third"
+      module: "Solution"
+      status: "proved"
+      note: "Proves non-vacuity on top and HasGraphBlowup H G t with t >= (cK3Bound gamma - eps) log N for every H : SimpleGraph (Fin 3) and gamma in (0, 1)."
+
+acknowledgements: >-
+  Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry
+  template maintainers.

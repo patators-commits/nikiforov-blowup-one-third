@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NikiforovBlowupOneThird.cK3Bound_pos_and_beats_fwz_half",
+    "NikiforovBlowupOneThird.asymmetric_complement_density_bound",
+    "NikiforovBlowupOneThird.codegree_core_blowup_of_tau",
+    "NikiforovBlowupOneThird.fwz_hard_profile_quarter_exponent",
+    "NikiforovBlowupOneThird.nikiforov_triangle_blowup_one_third_labeled",
+    "NikiforovBlowupOneThird.nikiforov_triangle_blowup_one_third_cliqueFinset",
+    "NikiforovBlowupOneThird.nikiforov_three_vertex_blowup_one_third"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
