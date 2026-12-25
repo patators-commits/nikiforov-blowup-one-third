@@ -1,0 +1,45 @@
+{
+  "title": "Breaking the gamma^{1/2} Graph-Blowup Lower-Bound Barrier: Explicit gamma^{1/3 + o(1)} Lower Bounds for Triangles and 3-Vertex Graphs",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization improving the gamma^{1/2 + o(1)} lower bound of Fox, Wigderson, and Zhou (arXiv:2605.23301, May 2026, Theorems 1.2 and 6.2) on Nikiforov&#x27;s graph-blowup constant c_H(gamma) to an explicit lower bound with coefficient of asymptotic order gamma^{1/3 + o(1)} for triangles K_3 and every 3-vertex simple graph H (with no matching upper bound claimed; for the edgeless 3-vertex graph every N-vertex graph trivially contains an floor(N/3)-blowup). Without invoking Section 5 subsample switching or external regularity-lemma libraries, this development proves: (1) an asymmetric 2-rectangle complement density lower bound d(S, T) &gt;= d(A, B) * (1 - 4 L / (R * sqrt(b))) on any nonempty division-free R-balanced bipartite rectangle (A, B) whenever S &lt;= A, T &lt;= B, R &gt;= 2, 0 &lt; b &lt;= 1, L &gt;= max(1, log(1 / b)), R &gt;= 2 L, and (|S|/|A|)(|T|/|B|) &gt;= b; (2) an unused-extension-vertex selection step on R-balanced pairs combining a used-vertex budget |C_used| &lt;= (b / 4)|C| with a large-R small-area bound to normalize out the current edge count e_E(A, B), yielding a finite-n codegree-cleaned tripartite K_{t, t, t} extraction theorem under three explicit finite-size threshold inequalities on n and t = floor(coreBlowupCoeff p_0 tau * log n); (3) a self-contained simultaneous Venn L^2 cut-norm energy-increment regularization and pre-cleaning minimum-density base permutation guaranteeing base edge density p_0 &gt;= a / 4 and minimum codegree tau &gt;= a^{2/3} / 4; (4) the exact coefficient evaluation coreBlowupCoeff(a/4, sqrt(a)/4) = a^{1/4} / (72 sqrt(2) log(16 / a)) together with eventual K_{t, t, t} extraction at that coefficient from any tripartite base of actual edges of density at least a / 4 with at least (sqrt(a) / 4)|C| common neighbors in C per edge; and (5) explicit closed-form asymptotic blowup lower bounds with coefficient cK3Bound(a) = a^{1/3} / (72 sqrt(2) log(16 / a)) = a^{1/3 + o(1)} for labeled triangles (a in (0, 1)), cK3Bound(6 gamma) = (6 gamma)^{1/3} / (72 sqrt(2) log(16 / (6 gamma))) = gamma^{1/3 + o(1)} for unlabeled 3-cliques (gamma in (0, 1/6)), and cK3Bound(gamma) = gamma^{1/3} / (72 sqrt(2) log(16 / gamma)) = gamma^{1/3 + o(1)} for every 3-vertex simple graph H (gamma in (0, 1)), where each of these three graph-level declarations includes an explicit non-vacuity witness on the complete graph.</p><p>Machine-verified in Lean 4 + Mathlib with zero <code>sorry</code>, connected to the Action Sufficiency formal research program (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>; Concept DOI <a href=\"https://doi.org/10.5281/zenodo.25601138\">10.5281/zenodo.25601138</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "Action Sufficiency Theory",
+    "extremal graph theory",
+    "graph blowups",
+    "Nikiforov problem",
+    "triangle density",
+    "math.CO",
+    "cs.DM",
+    "MSC 05C35",
+    "MSC 05D10",
+    "MSC 05C65"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/nikiforov-blowup-one-third",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000074&version=1",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}
